@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>口述訪談術語互動學習網</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f0fdfa; /* Teal-50 */
+            scroll-behavior: smooth;
+        }
+
+        /* 翻轉卡片特效 */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .flip-card-front {
+            background-color: white;
+            border: 2px solid #e2e8f0;
+        }
+
+        .flip-card-back {
+            background-color: #0f766e; /* Teal-700 */
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        /* 流程圖動畫 */
+        .step-card {
+            transition: transform 0.3s ease;
+        }
+        .step-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* 測驗選項樣式 */
+        .quiz-option {
+            transition: all 0.3s ease;
+        }
+        .quiz-option:hover {
+            transform: translateX(5px);
+        }
+        .correct {
+            background-color: #d1fae5 !important; /* Green-100 */
+            border-color: #10b981 !important;
+            color: #065f46;
+        }
+        .wrong {
+            background-color: #fee2e2 !important; /* Red-100 */
+            border-color: #ef4444 !important;
+            color: #991b1b;
+        }
+
+        /* 實戰守則 */
+        .dos-donts-list li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .dos-donts-list.dos li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+        .dos-donts-list.donts li::before {
+            content: '✕';
+            position: absolute;
+            left: 0;
+            color: #ef4444;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="text-gray-700">
+
+    <!-- Navbar -->
+    <nav class="bg-teal-800 text-white p-4 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-book-reader text-2xl"></i>
+                <h1 class="text-xl font-bold tracking-wide">口述訪談專業術語學習網</h1>
+            </div>
+            <div class="hidden md:flex gap-4 text-sm font-medium">
+                <a href="#process" class="hover:text-teal-200">作業流程</a>
+                <a href="#terms" class="hover:text-teal-200">核心術語</a>
+                <a href="#guide" class="hover:text-teal-200">實戰守則</a>
+                <a href="#quiz" class="hover:text-teal-200">觀念檢測</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-teal-600 text-white py-20 text-center px-4 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <i class="fas fa-microphone absolute top-10 left-10 text-9xl transform rotate-12"></i>
+            <i class="fas fa-file-alt absolute bottom-10 right-10 text-9xl transform -rotate-12"></i>
+        </div>
+        <div class="relative z-10">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">掌握口述歷史的核心技藝</h2>
+            <p class="text-lg md:text-xl opacity-90 max-w-3xl mx-auto leading-relaxed">
+                口述歷史不僅僅是聊天，更是一場與時間賽跑的搶救工程。<br>
+                了解專業流程與術語，讓您收集到更具歷史價值的珍貴史料。
+            </p>
+            <a href="#process" class="inline-block mt-8 bg-white text-teal-700 font-bold py-3 px-8 rounded-full shadow-lg hover:bg-teal-50 transition transform hover:scale-105">
+                開始學習 <i class="fas fa-arrow-down ml-2"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12 space-y-24">
+
+        <!-- Section 1: Process Timeline (SOP) -->
+        <section id="process">
+            <h3 class="text-3xl font-bold text-teal-800 mb-10 text-center flex items-center justify-center gap-3">
+                <i class="fas fa-project-diagram"></i> 口述歷史標準作業流程 (SOP)
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4 relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-teal-200 -z-10 transform -translate-y-1/2"></div>
+                
+                <!-- Step 1 -->
+                <div class="step-card bg-white p-6 rounded-xl shadow border-t-4 border-teal-500 text-center">
+                    <div class="w-12 h-12 bg-teal-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold">1</div>
+                    <h4 class="font-bold text-lg mb-2">擬定計畫</h4>
+                    <p class="text-sm text-gray-500">確定主題、尋找受訪者、收集背景資料（做功課）。</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="step-card bg-white p-6 rounded-xl shadow border-t-4 border-teal-500 text-center">
+                    <div class="w-12 h-12 bg-teal-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold">2</div>
+                    <h4 class="font-bold text-lg mb-2">訪談大綱</h4>
+                    <p class="text-sm text-gray-500">設計問題架構，並與受訪者進行訪前溝通。</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="step-card bg-white p-6 rounded-xl shadow border-t-4 border-teal-500 text-center">
+                    <div class="w-12 h-12 bg-teal-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold">3</div>
+                    <h4 class="font-bold text-lg mb-2">正式訪談</h4>
+                    <p class="text-sm text-gray-500">錄音/錄影、填寫日誌、簽署授權書。</p>
+                </div>
+                <!-- Step 4 -->
+                <div class="step-card bg-white p-6 rounded-xl shadow border-t-4 border-teal-500 text-center">
+                    <div class="w-12 h-12 bg-teal-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold">4</div>
+                    <h4 class="font-bold text-lg mb-2">整理紀錄</h4>
+                    <p class="text-sm text-gray-500">轉寫逐字稿、整稿修潤、加註解。</p>
+                </div>
+                <!-- Step 5 -->
+                <div class="step-card bg-white p-6 rounded-xl shadow border-t-4 border-teal-500 text-center">
+                    <div class="w-12 h-12 bg-teal-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold">5</div>
+                    <h4 class="font-bold text-lg mb-2">定稿出版</h4>
+                    <p class="text-sm text-gray-500">受訪者校對確認、出版或存入檔案館。</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 2: Flip Cards (Expanded) -->
+        <section id="terms">
+            <h3 class="text-3xl font-bold text-teal-800 mb-10 border-l-8 border-teal-500 pl-6">
+                訪談必備術語百科
+                <span class="block text-sm font-normal text-gray-500 mt-2">點擊卡片翻轉查看詳細定義</span>
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Card 1: 訪談日誌 -->
+                <div class="flip-card h-72 perspective-1000" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front group hover:border-teal-400 transition">
+                            <i class="fas fa-clipboard-list text-6xl text-teal-600 mb-4 group-hover:scale-110 transition"></i>
+                            <h4 class="text-2xl font-bold text-gray-800">訪談日誌</h4>
+                            <span class="text-sm text-gray-500 mt-2">(Interview Log)</span>
+                            <div class="mt-auto text-xs text-teal-500 font-bold animate-pulse">點擊翻轉 ➤</div>
+                        </div>
+                        <div class="flip-card-back px-6">
+                            <h4 class="text-xl font-bold mb-3 border-b border-teal-400 pb-2 w-full">定義與功能</h4>
+                            <p class="text-sm leading-relaxed text-left w-full">
+                                這不是逐字稿，而是訪談的「元數據」。<br><br>
+                                <strong class="text-teal-200">★ 重點：</strong>記錄訪談當下的環境（如吵雜程度）、氣氛、受訪者的情緒反應（如哭泣、憤怒），以及未被錄音捕捉到的非語言資訊。這是未來解讀史料的重要佐證。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: 逐字稿 -->
+                <div class="flip-card h-72 perspective-1000" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front group hover:border-teal-400 transition">
+                            <i class="fas fa-microphone-lines text-6xl text-teal-600 mb-4 group-hover:scale-110 transition"></i>
+                            <h4 class="text-2xl font-bold text-gray-800">逐字稿</h4>
+                            <span class="text-sm text-gray-500 mt-2">(Transcript)</span>
+                            <div class="mt-auto text-xs text-teal-500 font-bold animate-pulse">點擊翻轉 ➤</div>
+                        </div>
+                        <div class="flip-card-back px-6">
+                            <h4 class="text-xl font-bold mb-3 border-b border-teal-400 pb-2 w-full">定義與功能</h4>
+                            <p class="text-sm leading-relaxed text-left w-full">
+                                將錄音檔轉化為文字的紀錄。<br><br>
+                                <strong class="text-teal-200">★ 重點：</strong>雖然名為「逐字」，但在出版時通常會經過「整稿」，修飾贅字與口語，但必須保留原意。它是口述歷史最核心的產出成果。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: 訪談大綱 -->
+                <div class="flip-card h-72 perspective-1000" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front group hover:border-teal-400 transition">
+                            <i class="fas fa-list-ol text-6xl text-teal-600 mb-4 group-hover:scale-110 transition"></i>
+                            <h4 class="text-2xl font-bold text-gray-800">訪談大綱</h4>
+                            <span class="text-sm text-gray-500 mt-2">(Interview Outline)</span>
+                            <div class="mt-auto text-xs text-teal-500 font-bold animate-pulse">點擊翻轉 ➤</div>
+                        </div>
+                        <div class="flip-card-back px-6">
+                            <h4 class="text-xl font-bold mb-3 border-b border-teal-400 pb-2 w-full">定義與功能</h4>
+                            <p class="text-sm leading-relaxed text-left w-full">
+                                訪談的劇本與地圖。<br><br>
+                                <strong class="text-teal-200">★ 重點：</strong>通常採用「半結構式」設計，列出主要問題，但允許訪談過程中根據受訪者的回答進行追問與延伸，而非死板地照唸題目。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: 籍貫/出生地 -->
+                <div class="flip-card h-72 perspective-1000" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front group hover:border-teal-400 transition">
+                            <i class="fas fa-map-marked-alt text-6xl text-teal-600 mb-4 group-hover:scale-110 transition"></i>
+                            <h4 class="text-2xl font-bold text-gray-800">籍貫 / 出生地</h4>
+                            <span class="text-sm text-gray-500 mt-2">(Ancestral Home / Birthplace)</span>
+                            <div class="mt-auto text-xs text-teal-500 font-bold animate-pulse">點擊翻轉 ➤</div>
+                        </div>
+                        <div class="flip-card-back px-6">
+                            <h4 class="text-xl font-bold mb-3 border-b border-teal-400 pb-2 w-full">定義與功能</h4>
+                            <p class="text-sm leading-relaxed text-left w-full">
+                                <strong>區別：</strong>「出生地」是實際生長的地方；「籍貫」則多指祖父輩的居住地。<br><br>
+                                <strong class="text-teal-200">★ 重點：</strong>這兩個欄位能反映家族的遷徙史與大時代的移動背景（如戰亂流離、城鄉移民）。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: 授權書 (NEW) -->
+                <div class="flip-card h-72 perspective-1000" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front group hover:border-teal-400 transition">
+                            <i class="fas fa-file-signature text-6xl text-teal-600 mb-4 group-hover:scale-110 transition"></i>
+                            <h4 class="text-2xl font-bold text-gray-800">訪談授權書</h4>
+                            <span class="text-sm text-gray-500 mt-2">(Release Form)</span>
+                            <div class="mt-auto text-xs text-teal-500 font-bold animate-pulse">點擊翻轉 ➤</div>
+                        </div>
+                        <div class="flip-card-back px-6">
+                            <h4 class="text-xl font-bold mb-3 border-b border-teal-400 pb-2 w-full">定義與功能</h4>
+                            <p class="text-sm leading-relaxed text-left w-full">
+                                具有法律效力的同意文件。<br><br>
+                                <strong class="text-teal-200">★ 重點：</strong>必須明確告知受訪者資料將如何使用（出版、研究或公開上網）。沒有簽署授權書的訪談紀錄，在學術與出版上是無法使用的。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6: 建立關係 (NEW) -->
+                <div class="flip-card h-72 perspective-1000" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front group hover:border-teal-400 transition">
+                            <i class="fas fa-handshake text-6xl text-teal-600 mb-4 group-hover:scale-110 transition"></i>
+                            <h4 class="text-2xl font-bold text-gray-800">建立關係</h4>
+                            <span class="text-sm text-gray-500 mt-2">(Rapport)</span>
+                            <div class="mt-auto text-xs text-teal-500 font-bold animate-pulse">點擊翻轉 ➤</div>
+                        </div>
+                        <div class="flip-card-back px-6">
+                            <h4 class="text-xl font-bold mb-3 border-b border-teal-400 pb-2 w-full">定義與功能</h4>
+                            <p class="text-sm leading-relaxed text-left w-full">
+                                訪談成功的關鍵。<br><br>
+                                <strong class="text-teal-200">★ 重點：</strong>指訪談者與受訪者之間建立的信任感。透過事前拜訪、閒聊或展現對受訪者背景的了解，能讓受訪者願意敞開心房，分享更深層的故事。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 3: Practical Guide (Do's & Don'ts) -->
+        <section id="guide" class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+            <h3 class="text-3xl font-bold text-center mb-10 text-gray-800">
+                <i class="fas fa-shield-alt text-teal-600"></i> 訪談實戰守則：Do's & Don'ts
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- DOs -->
+                <div class="bg-teal-50 rounded-xl p-6 border border-teal-200">
+                    <h4 class="text-xl font-bold text-teal-800 mb-4 flex items-center">
+                        <i class="fas fa-check-circle mr-2"></i> 建議這樣做 (Do's)
+                    </h4>
+                    <ul class="dos-donts-list dos space-y-3 text-gray-700">
+                        <li><strong>事前做功課：</strong>徹底了解受訪者的背景年代，展現專業與尊重。</li>
+                        <li><strong>檢查設備：</strong>訪談前務必測試錄音筆電量與記憶體空間。</li>
+                        <li><strong>善用傾聽：</strong>適時點頭、眼神交流，鼓勵受訪者繼續說下去。</li>
+                        <li><strong>開放式提問：</strong>多問「為什麼」、「當時的感覺如何」，避免只問是非題。</li>
+                        <li><strong>隨時記錄：</strong>在日誌中記下專有名詞或人名，方便事後核對。</li>
+                    </ul>
+                </div>
+                <!-- DON'Ts -->
+                <div class="bg-red-50 rounded-xl p-6 border border-red-200">
+                    <h4 class="text-xl font-bold text-red-800 mb-4 flex items-center">
+                        <i class="fas fa-times-circle mr-2"></i> 千萬別這樣 (Don'ts)
+                    </h4>
+                    <ul class="dos-donts-list donts space-y-3 text-gray-700">
+                        <li><strong>隨意打斷：</strong>受訪者講到一半時，即使離題也不要生硬打斷。</li>
+                        <li><strong>爭辯觀點：</strong>口述歷史是記錄「他的記憶」，不是來辯論歷史真偽。</li>
+                        <li><strong>引導性提問：</strong>避免問「你當時一定很生氣吧？」這會影響受訪者回答。</li>
+                        <li><strong>忽略授權：</strong>訪談結束若未簽署授權書，錄音內容將無法公開使用。</li>
+                        <li><strong>過度依賴大綱：</strong>如果受訪者提到更有趣的話題，不要死守大綱不放。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interactive Quiz (Expanded) -->
+        <section id="quiz" class="bg-teal-800 rounded-2xl shadow-xl p-8 md:p-12 text-white">
+            <h3 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                <i class="fas fa-pencil-alt"></i> 小試身手：觀念檢測
+            </h3>
+            <div class="bg-white rounded-xl p-6 md:p-8 text-gray-800">
+                <div id="quiz-container" class="space-y-8">
+                    
+                    <!-- Q1 -->
+                    <div class="quiz-item border-b pb-6">
+                        <p class="text-lg font-bold mb-3">1. 受訪者提到傷心往事而落淚，這段「情緒反應」應該主要記錄在哪裡？</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="checkAnswer(this, true)" class="quiz-option p-4 border-2 border-gray-200 rounded-lg text-left hover:bg-gray-50 font-medium">
+                                A. 訪談日誌 (Log)
+                            </button>
+                            <button onclick="checkAnswer(this, false)" class="quiz-option p-4 border-2 border-gray-200 rounded-lg text-left hover:bg-gray-50 font-medium">
+                                B. 受訪者基本資料表 (Bio Data)
+                            </button>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded-lg font-bold bg-gray-100"></div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="quiz-item border-b pb-6">
+                        <p class="text-lg font-bold mb-3">2. 關於「訪談大綱」，下列敘述何者正確？</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="checkAnswer(this, false)" class="quiz-option p-4 border-2 border-gray-200 rounded-lg text-left hover:bg-gray-50 font-medium">
+                                A. 必須嚴格按照順序提問，不可更改題目。
+                            </button>
+                            <button onclick="checkAnswer(this, true)" class="quiz-option p-4 border-2 border-gray-200 rounded-lg text-left hover:bg-gray-50 font-medium">
+                                B. 是一個引導架構，可根據狀況彈性追問 (半結構式)。
+                            </button>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded-lg font-bold bg-gray-100"></div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="quiz-item border-b pb-6">
+                        <p class="text-lg font-bold mb-3">3. 為什麼一定要簽署「訪談授權書」？</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="checkAnswer(this, false)" class="quiz-option p-4 border-2 border-gray-200 rounded-lg text-left hover:bg-gray-50 font-medium">
+                                A. 只是形式流程，口頭答應就算數。
+                            </button>
+                            <button onclick="checkAnswer(this, true)" class="quiz-option p-4 border-2 border-gray-200 rounded-lg text-left hover:bg-gray-50 font-medium">
+                                B. 具有法律效力，確保資料能合法出版或研究使用。
+                            </button>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded-lg font-bold bg-gray-100"></div>
+                    </div>
+
+                    <!-- Q4 (New) -->
+                    <div class="quiz-item border-b pb-6">
+                        <p class="text-lg font-bold mb-3">4. 訪談中，受訪者的記憶與史實有明顯出入（例如記錯年份），訪談者當下應該？</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="checkAnswer(this, false)" class="quiz-option p-4 border-2 border-gray-200 rounded-lg text-left hover:bg-gray-50 font-medium">
+                                A. 立即打斷並糾正他，以免留下錯誤紀錄。
+                            </button>
+                            <button onclick="checkAnswer(this, true)" class="quiz-option p-4 border-2 border-gray-200 rounded-lg text-left hover:bg-gray-50 font-medium">
+                                B. 先予尊重並記錄，事後在註解中補充史實考證。
+                            </button>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded-lg font-bold bg-gray-100"></div>
+                    </div>
+
+                    <!-- Q5 (New) -->
+                    <div class="quiz-item">
+                        <p class="text-lg font-bold mb-3">5. 什麼是「建立關係 (Rapport)」的主要目的？</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="checkAnswer(this, true)" class="quiz-option p-4 border-2 border-gray-200 rounded-lg text-left hover:bg-gray-50 font-medium">
+                                A. 建立信任感，讓受訪者願意分享更深層的故事。
+                            </button>
+                            <button onclick="checkAnswer(this, false)" class="quiz-option p-4 border-2 border-gray-200 rounded-lg text-left hover:bg-gray-50 font-medium">
+                                B. 為了讓訪談者展現自己的學識淵博。
+                            </button>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded-lg font-bold bg-gray-100"></div>
+                    </div>
+
+                </div>
+
+                <div class="mt-8 p-6 bg-teal-50 rounded-xl text-center hidden animate-bounce" id="quiz-complete">
+                    <h4 class="text-2xl font-bold text-teal-800 mb-2">🎉 太棒了！恭喜完成挑戰！</h4>
+                    <p class="text-gray-600">您已經具備了專業口述訪談的基礎知識。<br>現在，帶著這些觀念，開始您的訪談之旅吧！</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-10 mt-12 text-center">
+        <div class="container mx-auto">
+            <h5 class="text-white text-lg font-bold mb-4">口述訪談教學資源網</h5>
+            <div class="flex justify-center gap-6 mb-6">
+                <a href="#" class="hover:text-white"><i class="fab fa-facebook fa-lg"></i></a>
+                <a href="#" class="hover:text-white"><i class="fab fa-twitter fa-lg"></i></a>
+                <a href="#" class="hover:text-white"><i class="fas fa-envelope fa-lg"></i></a>
+            </div>
+            <p class="text-sm">© 2024 Oral History Education Project. All Rights Reserved.</p>
+            <p class="text-xs mt-2 opacity-50">Designed for Educational Purposes</p>
+        </div>
+    </footer>
+
+    <script>
+        let correctCount = 0;
+        const totalQuestions = 5;
+
+        function checkAnswer(btn, isCorrect) {
+            // Disable buttons in this group
+            const parent = btn.parentElement;
+            const buttons = parent.querySelectorAll('button');
+            const feedback = parent.nextElementSibling;
+            
+            buttons.forEach(b => {
+                b.disabled = true;
+                b.classList.add('opacity-50', 'cursor-not-allowed');
+                b.classList.remove('hover:bg-gray-50');
+            });
+            btn.classList.remove('opacity-50'); // Keep selected vivid
+
+            feedback.classList.remove('hidden');
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+                feedback.innerHTML = '<i class="fas fa-check-circle text-green-600 mr-2"></i> 正確！觀念完全正確。';
+                feedback.classList.add('text-green-800', 'bg-green-100');
+                correctCount++;
+            } else {
+                btn.classList.add('wrong');
+                feedback.innerHTML = '<i class="fas fa-times-circle text-red-600 mr-2"></i> 答錯了，請查看上方內容複習一下喔！';
+                feedback.classList.add('text-red-800', 'bg-red-100');
+            }
+
+            // Check if all answered
+            const answered = document.querySelectorAll('.correct, .wrong').length;
+            if (answered === totalQuestions) {
+                document.getElementById('quiz-complete').classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
